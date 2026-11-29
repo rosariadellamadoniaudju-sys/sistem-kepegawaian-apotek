@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Kepegawaian Apotek</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <section id="loginView" class="panel login-panel">
+      <div class="brand-mark">✚</div>
+      <h1>Kepegawaian Apotek</h1>
+      <p class="muted">Silakan masuk menggunakan akun pegawai.</p>
+      <form id="loginForm">
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="nama@email.com" required>
+        <label for="password">Kata sandi</label>
+        <input id="password" type="password" placeholder="Kata sandi" required>
+        <button type="submit" class="primary full">Masuk</button>
+      </form>
+      <p id="loginMessage" class="message" aria-live="polite"></p>
+    </section>
+
+    <section id="appView" hidden>
+      <header class="topbar">
+        <div><span class="brand-mark small">✚</span><strong>Kepegawaian Apotek</strong></div>
+        <button id="logoutBtn" class="secondary">Keluar</button>
+      </header>
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">BERANDA PEGAWAI</p>
+          <h1>Halo, <span id="employeeEmail">Pegawai</span> 👋</h1>
+          <p class="muted">Kelola absensi dan tugas kerja Anda di sini.</p>
+        </div>
+        <div class="date-card"><span>Hari ini</span><strong id="todayLabel">-</strong></div>
+      </section>
+
+      <section class="stats">
+        <article class="stat-card"><span>Status absensi hari ini</span><strong id="attendanceStatus">Belum absen</strong></article>
+        <article class="stat-card"><span>Akun aktif</span><strong>Terhubung</strong></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel">
+          <h2>Absensi</h2>
+          <p class="muted">Catat kehadiran Anda untuk hari ini.</p>
+          <button id="checkInBtn" class="primary">Absen Masuk</button>
+          <p id="attendanceMessage" class="message" aria-live="polite"></p>
+          <div class="table-wrap">
+            <h3>Riwayat absensi terbaru</h3>
+            <table><thead><tr><th>Tanggal</th><th>Waktu masuk</th></tr></thead>
+              <tbody id="attendanceRows"><tr><td colspan="2">Belum ada data.</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2>Upload Tugas Kerja</h2>
+          <p class="muted">Unggah dokumen tugas (PDF, Word, atau gambar), maksimal 10 MB.</p>
+          <form id="taskForm">
+            <label for="taskTitle">Nama tugas</label>
+            <input id="taskTitle" type="text" maxlength="100" placeholder="Contoh: Laporan stok obat" required>
+            <label for="taskFile">Pilih file</label>
+            <input id="taskFile" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" required>
+            <button type="submit" class="primary">Upload Tugas</button>
+          </form>
+          <p id="taskMessage" class="message" aria-live="polite"></p>
+          <div class="table-wrap">
+            <h3>Tugas yang sudah diunggah</h3>
+            <ul id="taskRows" class="task-list"><li>Belum ada tugas.</li></ul>
+          </div>
+        </article>
+      </section>
+      <footer>© <span id="yearLabel"></span> Sistem Kepegawaian Apotek</footer>
+    </section>
+  </main>
+</body>
+</html>
